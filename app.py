@@ -1,11 +1,23 @@
 import streamlit as st
-from predict_page import show_predict_page
-from explore_page import show_explore_page
 
+from views import explore, predict
 
-page = st.sidebar.selectbox("Explore Or Predict", ("Predict", "Explore"))
+st.set_page_config(page_title="Developer Salary Prediction", page_icon=":material/payments:")
 
-if page == "Predict":
-    show_predict_page()
-else:
-    show_explore_page()
+st.navigation(
+    [
+        st.Page(
+            predict.show,
+            title="Predict",
+            icon=":material/calculate:",
+            url_path="predict",
+            default=True,
+        ),
+        st.Page(
+            explore.show,
+            title="Explore",
+            icon=":material/bar_chart:",
+            url_path="explore",
+        ),
+    ]
+).run()
