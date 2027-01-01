@@ -1,0 +1,12 @@
+[server]
+address = "localhost"
+port = 4151
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2a78d6"
+
+[client]
+toolbarMode = "viewer"
